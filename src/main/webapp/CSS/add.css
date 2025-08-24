@@ -1,0 +1,337 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Header Styling */
+h3 {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.5px;
+}
+
+/* Form Container */
+form {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+form:hover {
+    transform: translateY(-5px);
+}
+
+/* Form Field Styling */
+form > * {
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Label Text Styling */
+form::before {
+    content: '';
+}
+
+/* Create styled labels for form fields */
+form > br {
+    display: none;
+}
+
+/* Input Field Styling */
+input[type="text"], 
+input[type="password"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    outline: none;
+    font-family: inherit;
+    margin-top: 8px;
+}
+
+input[type="text"]:focus, 
+input[type="password"]:focus {
+    border-color: #2196F3;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    transform: translateY(-2px);
+}
+
+input[type="text"]:hover, 
+input[type="password"]:hover {
+    border-color: #c3c8d4;
+    background: #fff;
+}
+
+/* Placeholder Styling */
+input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Create visual labels */
+input[name="userName"] {
+    position: relative;
+}
+
+input[name="userName"]::before,
+input[name="userPassword"]::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -25px;
+    left: 0;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Alternative approach - styling text nodes as labels */
+form {
+    line-height: 1.6;
+}
+
+/* Text content styling (labels) */
+form > text,
+form::after,
+form::before {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Submit Button Styling */
+input[type="submit"] {
+    background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.3);
+}
+
+input[type="submit"]:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* Button Ripple Effect */
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+    transform: translate(-50%, -50%);
+}
+
+input[type="submit"]:focus::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Better approach using CSS for form structure */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Style all text content in form */
+form > *:not(input) {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Success/Error Messages */
+.message {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    h3 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    
+    form {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    input[type="text"], 
+    input[type="password"] {
+        padding: 14px 16px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus indicators for keyboard navigation */
+input:focus {
+    outline: 2px solid #2196F3;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    body {
+        background: #000;
+    }
+    
+    h3 {
+        color: #fff;
+        text-shadow: none;
+    }
+    
+    form {
+        background: #fff;
+        border: 2px solid #000;
+    }
+    
+    input[type="text"], 
+    input[type="password"] {
+        border: 2px solid #000;
+        background: #fff;
+    }
+    
+    input[type="submit"] {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+}
+
+/* Loading state for form submission */
+form.loading input[type="submit"] {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+form.loading input[type="submit"]:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Form validation styles */
+input:invalid {
+    border-color: #dc3545;
+}
+
+input:valid {
+    border-color: #28a745;
+}
+
+/* Animated placeholder effect */
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px 20px 16px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 16px;
+    background: transparent;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group label {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-size: 16px;
+    color: #999;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    background: transparent;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: -12px;
+    left: 15px;
+    font-size: 12px;
+    color: #2196F3;
+    background: #fff;
+    padding: 0 5px;
+    font-weight: 600;
+}

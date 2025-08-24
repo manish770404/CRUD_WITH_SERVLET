@@ -1,0 +1,252 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 30px 20px;
+    color: #333;
+}
+
+/* Main container layout */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header styling - positioned at top */
+h3 {
+    color: white;
+    font-size: 2.5em;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+h3::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    opacity: 0.8;
+}
+
+/* Table container */
+table {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    min-width: 400px;
+    max-width: 800px;
+    width: 100%;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Table header */
+table th {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    color: white;
+    padding: 20px 25px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+}
+
+/* Table cells */
+table td {
+    padding: 18px 25px;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    color: #4a5568;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Row styling */
+table tr:hover td {
+    background-color: #f7fafc;
+    transform: translateX(3px);
+    box-shadow: inset 4px 0 0 #667eea;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+table tr:nth-child(odd) {
+    background-color: white;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Back to Menu link styling */
+a {
+    display: inline-block;
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+    animation: fadeIn 1s ease-out;
+}
+
+a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+}
+
+a:active {
+    transform: translateY(0);
+}
+
+/* Error message styling */
+h3:contains("Error") {
+    color: #e53e3e;
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #e53e3e;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    h3 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+    
+    table {
+        min-width: auto;
+        font-size: 14px;
+    }
+    
+    table th,
+    table td {
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+    
+    table th {
+        font-size: 13px;
+    }
+    
+    a {
+        padding: 10px 25px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+    
+    h3 {
+        font-size: 1.6em;
+        margin-bottom: 25px;
+    }
+    
+    table th,
+    table td {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+    
+    table th {
+        font-size: 12px;
+        letter-spacing: 0.5px;
+    }
+    
+    a {
+        padding: 8px 20px;
+        font-size: 12px;
+        border-radius: 20px;
+    }
+}
+
+/* Ensure proper vertical spacing */
+body > * {
+    margin-bottom: 0;
+}
+
+body > h3:first-child {
+    margin-top: 0;
+}
+
+/* Additional utility for error states */
+.error-message {
+    background: white;
+    color: #e53e3e;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #e53e3e;
+    margin-bottom: 20px;
+}

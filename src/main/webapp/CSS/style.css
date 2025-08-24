@@ -1,0 +1,235 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Main Container */
+div {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+div:hover {
+    transform: translateY(-5px);
+}
+
+/* Form Styling */
+form {
+    width: 100%;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+}
+
+caption {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* Table Cells */
+td {
+    padding: 12px 0;
+    vertical-align: middle;
+}
+
+td:first-child {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+    width: 120px;
+    padding-right: 15px;
+}
+
+/* Input Field Styling */
+input[type="text"], 
+input[type="password"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    outline: none;
+    font-family: inherit;
+}
+
+input[type="text"]:focus, 
+input[type="password"]:focus {
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+input[type="text"]:hover, 
+input[type="password"]:hover {
+    border-color: #c3c8d4;
+    background: #fff;
+}
+
+/* Placeholder Styling */
+input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Submit Button Styling */
+input[type="submit"] {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+input[type="submit"]:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Button Ripple Effect */
+input[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+    transform: translate(-50%, -50%);
+}
+
+input[type="submit"]:focus::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    div {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    caption {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+    
+    table {
+        display: block;
+    }
+    
+    tr {
+        display: block;
+        margin-bottom: 15px;
+    }
+    
+    td {
+        display: block;
+        padding: 5px 0;
+        width: 100% !important;
+    }
+    
+    td:first-child {
+        padding-right: 0;
+        padding-bottom: 8px;
+        font-size: 13px;
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus indicators for keyboard navigation */
+input:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    body {
+        background: #000;
+    }
+    
+    div {
+        background: #fff;
+        border: 2px solid #000;
+    }
+    
+    input[type="text"], 
+    input[type="password"] {
+        border: 2px solid #000;
+        background: #fff;
+    }
+    
+    input[type="submit"] {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+}
+
+/* Loading state for form submission */
+form.loading input[type="submit"] {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+form.loading input[type="submit"]:hover {
+    transform: none;
+    box-shadow: none;
+}
